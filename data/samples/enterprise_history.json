@@ -1,0 +1,52 @@
+[
+  {
+    "id": "slack:architecture:001",
+    "source_type": "slack",
+    "source_uri": "synthetic://slack/architecture/001",
+    "author": "Asha Rao",
+    "title": "Proposal: move services to GCP",
+    "content": "I propose evaluating GCP for the analytics workload because the current AWS operational costs are growing. We should benchmark before making a decision.",
+    "occurred_at": "2023-03-10T09:30:00Z",
+    "ingested_at": "2026-12-13T00:00:00Z"
+  },
+  {
+    "id": "slack:architecture:002",
+    "source_type": "slack",
+    "source_uri": "synthetic://slack/architecture/002",
+    "author": "Ravi Menon",
+    "title": "Concerns about the GCP migration",
+    "content": "I am concerned about downtime during migration, IAM configuration, and rollback planning. We need a phased approach and testable recovery procedures.",
+    "occurred_at": "2023-03-14T13:00:00Z",
+    "ingested_at": "2026-12-13T00:00:00Z"
+  },
+  {
+    "id": "jira:platform:101",
+    "source_type": "jira",
+    "source_uri": "synthetic://jira/PLAT-101",
+    "author": "Maya Shah",
+    "title": "Evaluate phased cloud migration",
+    "content": "Create a migration plan with cost benchmarks, security review, downtime mitigation, and explicit rollback checkpoints. Status: approved for pilot, not full production migration.",
+    "occurred_at": "2023-03-21T15:00:00Z",
+    "ingested_at": "2026-12-13T00:00:00Z"
+  },
+  {
+    "id": "github:pr:42",
+    "source_type": "github",
+    "source_uri": "synthetic://github/platform/pull/42",
+    "author": "Asha Rao",
+    "title": "Add GCP pilot configuration",
+    "content": "Pull request #42 introduces configuration for a non-production GCP pilot. It does not complete a production migration.",
+    "occurred_at": "2023-04-04T11:15:00Z",
+    "ingested_at": "2026-12-13T00:00:00Z"
+  },
+  {
+    "id": "github:pr:43",
+    "source_type": "github",
+    "source_uri": "synthetic://github/platform/pull/43",
+    "author": "Ravi Menon",
+    "title": "Add rollback checklist for pilot",
+    "content": "Pull request #43 documents pilot rollback steps and tests access policies. The pilot still requires operational sign-off.",
+    "occurred_at": "2023-04-09T10:00:00Z",
+    "ingested_at": "2026-12-13T00:00:00Z"
+  }
+]

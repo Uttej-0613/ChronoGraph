@@ -1,1 +1,41 @@
 # ChronoGraph
+
+**Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
+
+> **Status: Day 1 foundation.** The API, source record contracts, synthetic fixture, and tests are implemented. Airflow, Neo4j, LlamaIndex, the LLM reasoning engine, and the Next.js interface are planned but **not yet implemented**.
+
+## Why ChronoGraph?
+
+Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph will ingest Slack, GitHub, and Jira history; extract evidence-backed graph relationships; query Neo4j by event time; and produce source-cited narratives.
+
+## Day 1 capabilities
+
+- Typed, source-agnostic `SourceRecord` schema with UTC-aware timestamps and stable source IDs.
+- Five **fictional** multi-source records for safe development.
+- `GET /health`, `GET /api/v1/records`, and `GET /api/v1/records/{record_id}`.
+- Automated API and schema tests; no external infrastructure or API keys needed.
+
+## Quick start
+
+Requires Python 3.12+.
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+Visit `http://127.0.0.1:8000/docs`. To test, run ` .\.venv\Scripts\python.exe -m pytest -q` in the backend directory.
+
+## Four-week internship roadmap
+
+| Week | Engineering | UI / AI |
+| --- | --- | --- |
+| 1 | Mock-source ingestion, Airflow, LlamaIndex/local LLM extraction | Next.js/Tailwind chat UI |
+| 2 | Neo4j timestamped graph and Cypher audits | Interactive graph/timeline |
+| Mid-review | Extraction accuracy and graph audit | Working graph demo |
+| 3 | LangChain temporal query routing and read-only Cypher | Evidence-linked citations |
+| 4 | Community summarization, conversational context | Refinement and final review |
+
+**Important:** sample records are synthetic, not actual Infotact history. See [`docs/architecture.md`](docs/architecture.md) and [`docs/day1.md`](docs/day1.md).
