@@ -1,0 +1,14 @@
+[
+  {
+    "ts": "1678438800.123456",
+    "user": "U001",
+    "text": "Evaluate GCP for analytics due to increasing AWS costs.",
+    "permalink": "synthetic://slack/architecture/001"
+  },
+  {
+    "ts": "1678798800.000001",
+    "user": "U002",
+    "text": "We need downtime mitigation and rollback planning.",
+    "permalink": "synthetic://slack/architecture/002"
+  }
+]
