@@ -25,3 +25,6 @@ Thumbs.db
 *.db
 logs/
 artifacts/
+
+# Local ingestion outputs
+*-normalized.json
