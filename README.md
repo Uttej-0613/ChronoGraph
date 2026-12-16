@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 3 Slack connector foundation.** The API, source record contracts, synthetic fixture, and tests are implemented. Airflow, Neo4j, LlamaIndex, the LLM reasoning engine, and the Next.js interface are planned but **not yet implemented**.
+> **Status: Day 4 enterprise connector foundation.** The API, source record contracts, synthetic fixture, and tests are implemented. Airflow, Neo4j, LlamaIndex, the LLM reasoning engine, and the Next.js interface are planned but **not yet implemented**.
 
 ## Why ChronoGraph?
 
@@ -27,6 +27,12 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Read-only Slack history client with cursor pagination, bounded retries and permalink retrieval.
 - Offline mock mode and injected-transport regression tests.
 - Live workspace access requires authorized credentials and has not been verified. See [Day 3 instructions](docs/day3.md).
+
+## Day 4 capabilities
+
+- Authenticated GitHub PR and Jira Cloud issue collection with bounded pagination and retry handling.
+- Jira rich-text extraction and regression tests using simulated HTTP responses.
+- See [Day 4 instructions](docs/day4.md). Live credentials and API verification remain pending.
 
 ## Quick start
 
