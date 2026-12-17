@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 4 enterprise connector foundation.** The API, source record contracts, synthetic fixture, and tests are implemented. Airflow, Neo4j, LlamaIndex, the LLM reasoning engine, and the Next.js interface are planned but **not yet implemented**.
+> **Status: Day 5 mock ingestion orchestration.** The API, source record contracts, synthetic fixture, and tests are implemented. The Airflow mock ingestion DAG and offline pipeline are implemented; Neo4j, LlamaIndex, the LLM reasoning engine, and the Next.js interface are planned but **not yet implemented**.
 
 ## Why ChronoGraph?
 
@@ -33,6 +33,12 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Authenticated GitHub PR and Jira Cloud issue collection with bounded pagination and retry handling.
 - Jira rich-text extraction and regression tests using simulated HTTP responses.
 - See [Day 4 instructions](docs/day4.md). Live credentials and API verification remain pending.
+
+## Day 5 capabilities
+
+- Daily Airflow DAG with three independent ingestion tasks and an atomic merged snapshot.
+- Offline runner, failure protection, and dedicated orchestration tests.
+- See [Day 5 instructions](docs/day5.md) for Windows and WSL2 setup.
 
 ## Quick start
 

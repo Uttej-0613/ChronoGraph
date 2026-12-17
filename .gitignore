@@ -28,3 +28,5 @@ artifacts/
 
 # Local ingestion outputs
 *-normalized.json
+
+.venv-airflow/
