@@ -30,3 +30,11 @@ def get_record(record_id: str) -> SourceRecord:
         if record.id == record_id:
             return record
     raise HTTPException(status_code=404, detail="Source record not found")
+
+
+@app.get("/api/v1/search", response_model=RecordList)
+def search_evidence(q: str = Query(min_length=1, max_length=500),
+                    source_type: SourceType | None = None) -> RecordList:
+    from .search import search_records
+    items = search_records(load_records(), q, source_type)
+    return RecordList(items=items, count=len(items))

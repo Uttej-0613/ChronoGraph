@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 6 candidate extraction.** Ingestion and Airflow orchestration are implemented. LlamaIndex/Ollama candidate extraction is implemented; live model verification, Neo4j, query reasoning and Next.js remain pending.
+> **Status: Day 7 evidence explorer.** Ingestion, Airflow mock orchestration, candidate extraction and the Next.js evidence UI are implemented. Live model verification, Neo4j and graph reasoning remain pending.
 
 ## Why ChronoGraph?
 
@@ -45,6 +45,12 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Typed evidence-bound candidate extraction with LlamaIndex/Ollama and an offline-testable validation boundary.
 - Snapshot-to-candidates CLI, atomic publication and provenance checks.
 - See [Day 6 instructions](docs/day6.md). Live model quality is not yet verified.
+
+## Day 7 capabilities
+
+- Next.js, TypeScript and Tailwind evidence explorer with source filters and chronological lexical search.
+- Same-origin API proxy, error handling and frontend build CI.
+- See [Day 7 instructions](docs/day7.md) for the two-terminal local setup.
 
 ## Quick start
 
