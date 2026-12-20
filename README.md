@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 7 evidence explorer.** Ingestion, Airflow mock orchestration, candidate extraction and the Next.js evidence UI are implemented. Live model verification, Neo4j and graph reasoning remain pending.
+> **Status: Day 8 graph infrastructure.** Ingestion, candidate extraction, the evidence UI and opt-in Neo4j connection tooling are implemented. Live model verification, graph schema, persistence and graph reasoning remain pending.
 
 ## Why ChronoGraph?
 
@@ -51,6 +51,12 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Next.js, TypeScript and Tailwind evidence explorer with source filters and chronological lexical search.
 - Same-origin API proxy, error handling and frontend build CI.
 - See [Day 7 instructions](docs/day7.md) for the two-terminal local setup.
+
+## Day 8 capabilities
+
+- Local Neo4j Community container with loopback-only ports, bounded heap/cache and persistent data volume.
+- Environment-based driver configuration and a read-only connectivity diagnostic.
+- Unit tests and a real Neo4j container smoke job in CI. See [Day 8 instructions](docs/day8.md).
 
 ## Quick start
 

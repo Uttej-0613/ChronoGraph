@@ -43,3 +43,29 @@ jobs:
           airflow db migrate
           airflow dags test chronograph_mock_ingestion 2026-12-17
           python -c 'import json, os, pathlib; paths=list(pathlib.Path(os.environ["CHRONOGRAPH_ARTIFACTS"]).glob("*/snapshot.json")); assert len(paths)==1; result=json.loads(paths[0].read_text()); assert result["counts"]=={"slack":2,"github":1,"jira":1}; assert len(result["records"])==4'
+
+  neo4j-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend
+        run: python -m pip install -r backend/requirements.txt
+      - name: Start Neo4j and verify a read-only query
+        shell: bash
+        run: |
+          export NEO4J_PASSWORD="$(openssl rand -hex 16)"
+          echo "::add-mask::$NEO4J_PASSWORD"
+          trap 'docker compose down -v' EXIT
+          docker compose up -d
+          for attempt in $(seq 1 30); do
+            if (cd backend && python -m app.graph_cli); then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Neo4j did not become ready in time."
+          exit 1
