@@ -1,0 +1,25 @@
+# Synthetic-data demo only: no enterprise credentials or graph database.
+FROM node:22-bookworm-slim AS frontend
+WORKDIR /build
+COPY frontend/package.json ./
+RUN npm install --no-audit --no-fund
+COPY frontend/ ./
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+FROM node:22-bookworm-slim
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 NODE_OPTIONS=--max-old-space-size=256
+RUN apt-get update && apt-get install -y --no-install-recommends python3 python3-venv && rm -rf /var/lib/apt/lists/* \
+    && python3 -m venv /opt/venv
+COPY backend/requirements.txt /tmp/requirements.txt
+RUN /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+COPY backend/app /app/backend/app
+COPY data/samples/enterprise_history.json /app/data/samples/enterprise_history.json
+COPY --from=frontend /build/.next/standalone /app/frontend
+COPY --from=frontend /build/.next/static /app/frontend/.next/static
+COPY deployment/run_demo.py /app/deployment/run_demo.py
+RUN chown -R node:node /app
+USER node
+EXPOSE 10000
+CMD ["/opt/venv/bin/python", "/app/deployment/run_demo.py"]

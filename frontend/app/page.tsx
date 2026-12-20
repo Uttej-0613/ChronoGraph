@@ -48,6 +48,6 @@ export default function Home() {
       <label htmlFor="source" className="block text-sm text-slate-300">Source filter</label><select id="source" value={source} onChange={e=>setSource(e.target.value)} className="rounded border border-slate-700 bg-slate-950 p-2 text-sm"><option value="">All sources</option><option value="slack">Slack</option><option value="github">GitHub</option><option value="jira">Jira</option></select>
       <label htmlFor="query" className="block text-sm text-slate-300">Search historical evidence</label><div className="flex flex-wrap gap-2"><input id="query" value={query} onChange={e=>setQuery(e.target.value)} maxLength={500} placeholder="e.g. GCP pilot" className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 p-3"/><button disabled={busy || !query.trim()} className="rounded-lg bg-cyan-300 px-5 py-3 font-semibold text-slate-950 disabled:opacity-40">Search</button></div>
     </form>
-    <footer className="mt-8 text-xs text-slate-500">ChronoGraph · Local development only · Graph reasoning and live enterprise data are not enabled.</footer>
+    <footer className="mt-8 text-xs text-slate-500">ChronoGraph · Synthetic research demo · Graph reasoning and live enterprise data are not enabled.</footer>
   </main>;
 }
