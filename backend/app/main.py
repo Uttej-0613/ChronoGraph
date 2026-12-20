@@ -2,12 +2,18 @@
 
 from datetime import datetime
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 
 from .schemas import RecordList, SourceRecord, SourceType
-from .storage import load_records
+from .storage import EvidenceUnavailable, load_records
 
 app = FastAPI(title="ChronoGraph API", version="0.1.0", description="Temporal GraphRAG research prototype")
+
+
+@app.exception_handler(EvidenceUnavailable)
+def handle_evidence_unavailable(request: Request, exc: EvidenceUnavailable):
+    return JSONResponse(status_code=503, content={"detail": "Evidence store unavailable. Verify the configured snapshot."})
 
 
 @app.get("/health")

@@ -85,4 +85,4 @@ Visit `http://127.0.0.1:8000/docs`. To test, run ` .\.venv\Scripts\python.exe -m
 
 
 ## Temporal evidence API
-`GET /api/v1/timeline?q=GCP` supports inclusive timestamp bounds, author/source filters, bounded same-author evidence expansion and cited author-to-record edges. It remains fixture-backed, not a live Neo4j-backed or LLM-generated answer. See [the milestone notes](docs/day9.md).
+`GET /api/v1/timeline?q=GCP` supports inclusive timestamp bounds, author/source filters, bounded same-author evidence expansion and cited author-to-record edges. It uses the fixture or an explicitly configured validated ingestion snapshot. It is not a live Neo4j-backed or LLM-generated answer. See [the milestone notes](docs/day9.md).
