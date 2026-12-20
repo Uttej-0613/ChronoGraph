@@ -1,5 +1,7 @@
 """Minimal evidence API: no graph extraction or LLM calls on Day 1."""
 
+from datetime import datetime
+
 from fastapi import FastAPI, HTTPException, Query
 
 from .schemas import RecordList, SourceRecord, SourceType
@@ -38,3 +40,19 @@ def search_evidence(q: str = Query(min_length=1, max_length=500),
     from .search import search_records
     items = search_records(load_records(), q, source_type)
     return RecordList(items=items, count=len(items))
+
+
+
+@app.get("/api/v1/timeline")
+def temporal_evidence(q: str = Query(min_length=1, max_length=500),
+                      start: datetime | None = None, end: datetime | None = None,
+                      author: str | None = Query(default=None, max_length=256),
+                      source_type: SourceType | None = None,
+                      limit: int = Query(default=20, ge=1, le=20),
+                      expand_authors: bool = False) -> dict:
+    from .timeline import timeline
+    try:
+        return timeline(load_records(), q, start=start, end=end, author=author,
+                        source=source_type, limit=limit, expand_authors=expand_authors)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
