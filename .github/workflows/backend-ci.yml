@@ -63,6 +63,7 @@ jobs:
           docker compose up -d
           for attempt in $(seq 1 30); do
             if (cd backend && python -m app.graph_cli); then
+              (cd backend && python -m app.schema_cli && python -m app.schema_cli)
               exit 0
             fi
             sleep 3
