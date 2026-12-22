@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 9 temporal schema.** Ingestion, candidate extraction, the evidence UI, Neo4j connectivity and temporal graph schema are implemented. Live model verification, graph persistence and graph reasoning remain pending.
+> **Status: Day 10 graph persistence.** Ingestion, candidate extraction, the evidence UI, Neo4j schema and transactional graph importing are implemented. Live model verification and graph reasoning remain pending.
 
 ## Why ChronoGraph?
 
@@ -63,6 +63,11 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Typed temporal graph observation contract with deterministic entity and relationship identities.
 - Source-linked candidate validation and UTC timestamps; graph assertions remain unverified.
 - Idempotent Neo4j constraints and temporal indexes; see [Day 9 instructions](docs/day9.md).
+
+## Day 10 capabilities
+
+- Transactional graph importer with provenance validation, idempotent upserts, UTC datetime properties and first/last observation times.
+- Source conflict detection and full-batch rollback; see [Day 10 instructions](docs/day10.md).
 
 ## Quick start
 
