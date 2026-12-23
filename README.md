@@ -2,11 +2,11 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 10 graph persistence.** Ingestion, candidate extraction, the evidence UI, Neo4j schema and transactional graph importing are implemented. Live model verification and graph reasoning remain pending.
+> **Status: Day 11 temporal graph retrieval.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing and bounded read-only temporal queries are implemented. Live model verification and multi-hop investigation reasoning remain pending.
 
 ## Why ChronoGraph?
 
-Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph will ingest Slack, GitHub, and Jira history; extract evidence-backed graph relationships; query Neo4j by event time; and produce source-cited narratives.
+Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph ingests Slack, GitHub, and Jira history; extracts evidence-backed graph relationships; stores them in Neo4j; and now supports bounded, source-linked temporal graph retrieval.
 
 ## Day 1 capabilities
 
@@ -69,6 +69,13 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Transactional graph importer with provenance validation, idempotent upserts, UTC datetime properties and first/last observation times.
 - Source conflict detection and full-batch rollback; see [Day 10 instructions](docs/day10.md).
 
+## Day 11 capabilities
+
+- Fixed, application-owned Cypher for chronological relationship retrieval; callers cannot submit Cypher text.
+- Inclusive-start/exclusive-end UTC filters, optional entity/source filters and a 500-result hard cap.
+- Explicit Neo4j READ session, parameterized values, exact evidence and source provenance in every result.
+- Unit tests run without Neo4j. See [Day 11 instructions](docs/day11.md).
+
 ## Quick start
 
 Requires Python 3.12+.
@@ -92,4 +99,4 @@ Visit `http://127.0.0.1:8000/docs`. To test, run ` .\.venv\Scripts\python.exe -m
 | 3 | LangChain temporal query routing and read-only Cypher | Evidence-linked citations |
 | 4 | Community summarization, conversational context | Refinement and final review |
 
-**Important:** sample records are synthetic, not actual Infotact history. See [`docs/architecture.md`](docs/architecture.md) and [`docs/day1.md`](docs/day1.md).
+**Important:** sample records are synthetic, not actual Infotact history. See [architecture](docs/architecture.md) and [Day 1 instructions](docs/day1.md).
