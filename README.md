@@ -4,6 +4,10 @@
 
 > **Status: Day 11 temporal graph retrieval.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing and bounded read-only temporal queries are implemented. Live model verification and multi-hop investigation reasoning remain pending.
 
+## Mid-project review
+
+The Day 11 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
+
 ## Why ChronoGraph?
 
 Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph ingests Slack, GitHub, and Jira history; extracts evidence-backed graph relationships; stores them in Neo4j; and now supports bounded, source-linked temporal graph retrieval.
@@ -93,10 +97,10 @@ Visit `http://127.0.0.1:8000/docs`. To test, run ` .\.venv\Scripts\python.exe -m
 
 | Week | Engineering | UI / AI |
 | --- | --- | --- |
-| 1 | Mock-source ingestion, Airflow, LlamaIndex/local LLM extraction | Next.js/Tailwind chat UI |
-| 2 | Neo4j timestamped graph and Cypher audits | Interactive graph/timeline |
-| Mid-review | Extraction accuracy and graph audit | Working graph demo |
-| 3 | LangChain temporal query routing and read-only Cypher | Evidence-linked citations |
+| 1 | Mock-source ingestion, Airflow, LlamaIndex/local LLM extraction | Next.js/Tailwind evidence explorer |
+| 2 | Neo4j timestamped graph and Cypher audits | Evidence explorer and temporal retrieval |
+| Mid-review | Extraction accuracy and graph audit | Review dashboard and evidence explorer |
+| 3 | Multi-hop temporal query routing and read-only Cypher | Evidence-linked investigation results |
 | 4 | Community summarization, conversational context | Refinement and final review |
 
 **Important:** sample records are synthetic, not actual Infotact history. See [architecture](docs/architecture.md) and [Day 1 instructions](docs/day1.md).
