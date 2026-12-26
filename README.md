@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 11 temporal graph retrieval.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing and bounded read-only temporal queries are implemented. Live model verification and multi-hop investigation reasoning remain pending.
+> **Status: Day 12 multi-hop investigation paths.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing, bounded temporal retrieval and the bounded path-reconstruction service are implemented. Live model verification, a public investigation API and graph/timeline UI remain pending.
 
 ## Mid-project review
 
@@ -10,7 +10,7 @@ The Day 11 review dashboard is available at **[`/review`](frontend/app/review/pa
 
 ## Why ChronoGraph?
 
-Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph ingests Slack, GitHub, and Jira history; extracts evidence-backed graph relationships; stores them in Neo4j; and now supports bounded, source-linked temporal graph retrieval.
+Vector retrieval finds semantically relevant fragments, but temporal and relational questions also require explicit evidence, ordering, identities, and links between decisions and implementation. ChronoGraph ingests Slack, GitHub, and Jira history; extracts evidence-backed graph relationships; stores them in Neo4j; and supports bounded, source-linked temporal graph retrieval and investigation paths.
 
 ## Day 1 capabilities
 
@@ -79,6 +79,15 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Inclusive-start/exclusive-end UTC filters, optional entity/source filters and a 500-result hard cap.
 - Explicit Neo4j READ session, parameterized values, exact evidence and source provenance in every result.
 - Unit tests run without Neo4j. See [Day 11 instructions](docs/day11.md).
+
+## Day 12 capabilities
+
+- Bounded multi-hop traversal from a validated entity ID, with a hard maximum depth of five.
+- Cycle protection, chronological event ordering, stable path deduplication and a 100-path result cap.
+- Every path edge is joined to its original `SourceRecord` and retains its evidence quote, source URI and verification status.
+- Fixed parameterized Cypher and an explicit Neo4j READ transaction; no LLM-generated query text.
+- Mocked-driver tests do not require Neo4j. See [Day 12 instructions](docs/day12.md).
+- This is a service-layer capability; a public HTTP route and graph visualization are not yet implemented.
 
 ## Quick start
 
