@@ -15,7 +15,7 @@ const features: Feature[] = [
   { title: "Neo4j connection and schema", detail: "Opt-in driver configuration, connectivity diagnostic, constraints and temporal indexes.", status: "Complete", area: "Graph", evidence: "backend/app/graph_connection.py · backend/app/graph_schema.py" },
   { title: "Transactional graph persistence", detail: "Validated batch import, idempotent upserts, provenance checks and rollback on conflicts.", status: "Complete", area: "Graph", evidence: "backend/app/graph_store.py" },
   { title: "Bounded temporal graph retrieval", detail: "Application-owned parameterized Cypher, read-only sessions, UTC bounds and source-linked results.", status: "Complete", area: "Graph", evidence: "backend/app/temporal_queries.py" },
-  { title: "Multi-hop investigation paths", detail: "Connect multiple evidence-backed relationships into bounded chronological investigation chains.", status: "Pending", area: "Reasoning", evidence: "Not implemented in the current branch" },
+  { title: "Multi-hop investigation paths", detail: "Bounded chronological paths with cycle protection, stable deduplication and source evidence on every edge.", status: "Complete", area: "Reasoning", evidence: "backend/app/investigation_paths.py · backend/tests/test_investigation_paths.py" },
   { title: "Natural-language temporal answer synthesis", detail: "Route questions to graph queries and produce answers with verifiable citations and coverage gaps.", status: "Pending", area: "Reasoning", evidence: "Not implemented in the current branch" },
   { title: "Identity resolution and semantic review", detail: "Resolve aliases across sources and promote candidate relationships only after review.", status: "Pending", area: "Trust & quality", evidence: "Not implemented in the current branch" },
   { title: "Interactive graph and timeline views", detail: "Visual exploration of connected entities, relationship paths and time windows.", status: "Pending", area: "Frontend", evidence: "Current UI is a lexical evidence explorer" },
@@ -23,12 +23,11 @@ const features: Feature[] = [
 ];
 
 const roadmap = [
-  { day: "12–13", title: "Investigation paths", detail: "Bounded multi-hop traversal, depth limits, cycle protection and chronological path reconstruction." },
-  { day: "14–15", title: "Query routing and answer contracts", detail: "Map supported question types to fixed graph queries; return structured answers, evidence and coverage gaps." },
-  { day: "16–17", title: "Trust and identity", detail: "Alias-aware identity review, semantic validation workflow and explicit uncertainty handling." },
-  { day: "18–19", title: "Frontend investigation workspace", detail: "Add graph and timeline exploration using real API responses; retain the evidence explorer." },
-  { day: "20–21", title: "Evaluation and hardening", detail: "Build a synthetic golden set, measure citation validity and extraction quality, test failure paths and resource limits." },
-  { day: "22", title: "Release readiness", detail: "Document setup, verify end-to-end flows, review security boundaries and prepare a reproducible demo." },
+  { day: "13–14", title: "Query routing and answer contracts", detail: "Map supported question types to fixed graph queries; return structured answers, evidence and coverage gaps." },
+  { day: "15–16", title: "Trust and identity", detail: "Alias-aware identity review, semantic validation workflow and explicit uncertainty handling." },
+  { day: "17–18", title: "Frontend investigation workspace", detail: "Expose investigation paths through a bounded API and add graph/timeline exploration using real responses." },
+  { day: "19–20", title: "Evaluation and hardening", detail: "Build a synthetic golden set, measure citation validity and extraction quality, test failure paths and resource limits." },
+  { day: "21–22", title: "Release readiness", detail: "Document setup, verify end-to-end flows, review security boundaries and prepare a reproducible demo." },
 ];
 
 const statusStyles: Record<Status, string> = {
@@ -61,7 +60,7 @@ export default function ReviewDashboard() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const filtered = useMemo(() => features.filter(item => filter === "All" || item.status === filter), [filter]);
   const complete = features.filter(item => item.status === "Complete").length;
-  const progress = Math.round((11 / 22) * 100);
+  const progress = Math.round((12 / 22) * 100);
   const shell = dark ? "bg-[#090e18] text-slate-100" : "bg-[#f4f6fa] text-slate-900";
   const panel = dark ? "border-white/[0.08] bg-[#111a29]" : "border-slate-200 bg-white";
   const muted = dark ? "text-slate-400" : "text-slate-500";
@@ -81,18 +80,18 @@ export default function ReviewDashboard() {
         </a>
         <div className={`mb-3 mt-10 px-3 text-[10px] font-semibold uppercase tracking-[.2em] ${muted}`}>Review navigation</div>
         <nav className="space-y-1">{nav.map(item => <button key={item} onClick={() => go(item)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm transition ${active === item ? (dark ? "bg-cyan-300/10 text-cyan-200" : "bg-cyan-50 text-cyan-800") : (dark ? "text-slate-400 hover:bg-white/5 hover:text-white" : "text-slate-600 hover:bg-slate-100")}`}><Icon name={item === "Overview" ? "grid" : item === "Feature audit" ? "check" : item === "Architecture" ? "database" : "route"} className="h-4 w-4"/>{item}</button>)}</nav>
-        <div className={`mt-auto rounded-2xl border p-4 ${panel}`}><div className="flex items-center gap-2 text-xs font-medium"><span className="h-2 w-2 rounded-full bg-emerald-400"/>{11} development days logged</div><p className={`mt-2 text-xs leading-5 ${muted}`}>Mid-project checkpoint · 22-day plan</p><div className={`mt-3 h-1.5 overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-slate-100"}`}><div className="h-full rounded-full bg-cyan-400" style={{ width: progress + "%" }}/></div></div>
+        <div className={`mt-auto rounded-2xl border p-4 ${panel}`}><div className="flex items-center gap-2 text-xs font-medium"><span className="h-2 w-2 rounded-full bg-emerald-400"/>{12} development days logged</div><p className={`mt-2 text-xs leading-5 ${muted}`}>Mid-project checkpoint · 22-day plan</p><div className={`mt-3 h-1.5 overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-slate-100"}`}><div className="h-full rounded-full bg-cyan-400" style={{ width: progress + "%" }}/></div></div>
       </aside>
 
       <div className="min-w-0 flex-1">
         <header className={`sticky top-0 z-30 flex h-16 items-center justify-between border-b px-5 backdrop-blur-xl sm:px-8 ${dark ? "border-white/[0.08] bg-[#090e18]/85" : "border-slate-200 bg-white/85"}`}>
           <div className="flex items-center gap-3"><button className="rounded-lg p-2 lg:hidden" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation"><Icon name="menu" className="h-5 w-5"/></button><span className={`text-xs ${muted}`}>PROJECTS <span className="mx-2">/</span> <span className={dark ? "text-slate-200" : "text-slate-800"}>MID-PROJECT REVIEW</span></span></div>
-          <div className="flex items-center gap-3"><span className={`hidden text-xs sm:block ${muted}`}>Day 11 checkpoint</span><button onClick={() => setDark(!dark)} className={`rounded-xl border p-2.5 transition ${panel}`} aria-label="Toggle theme"><Icon name={dark ? "sun" : "moon"} className="h-4 w-4"/></button></div>
+          <div className="flex items-center gap-3"><span className={`hidden text-xs sm:block ${muted}`}>Day 12 checkpoint</span><button onClick={() => setDark(!dark)} className={`rounded-xl border p-2.5 transition ${panel}`} aria-label="Toggle theme"><Icon name={dark ? "sun" : "moon"} className="h-4 w-4"/></button></div>
         </header>
 
         <div className="mx-auto max-w-7xl space-y-8 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
           <section id="overview" className="scroll-mt-24">
-            <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-cyan-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.18em] text-cyan-300">Engineering review · 01 / 02</span><span className={`text-xs ${muted}`}>First 11 development days</span></div>
+            <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-cyan-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[.18em] text-cyan-300">Engineering review · 01 / 02</span><span className={`text-xs ${muted}`}>First 12 development days</span></div>
             <div className="mt-5 grid gap-7 xl:grid-cols-[1.45fr_.75fr] xl:items-end">
               <div><h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">From scattered evidence to <span className="text-cyan-400">temporal context.</span></h1><p className={`mt-5 max-w-2xl text-sm leading-7 sm:text-base ${muted}`}>ChronoGraph is an evidence-first enterprise forensics research prototype. It normalizes Slack, GitHub and Jira history, extracts reviewable relationship candidates, stores temporal observations in Neo4j and retrieves bounded, source-linked graph events.</p>
                 <div className="mt-6 flex flex-wrap gap-3"><a href="https://github.com/Uttej-0613/ChronoGraph/tree/Uttej" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200">Explore repository <Icon name="arrow" className="h-4 w-4"/></a><a href="/" className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium transition hover:border-cyan-400/50 ${panel}`}>Open evidence explorer <Icon name="arrow" className="h-4 w-4"/></a></div>
@@ -103,7 +102,7 @@ export default function ReviewDashboard() {
 
           <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { label: "Development days", value: "11 / 22", note: "50% of planned timeline", icon: "clock" },
+              { label: "Development days", value: "12 / 22", note: "50% of planned timeline", icon: "clock" },
               { label: "Implemented areas", value: String(complete), note: "Verified in current source tree", icon: "check" },
               { label: "In progress", value: String(features.filter(f => f.status === "In progress").length), note: "Needs live or semantic verification", icon: "layers" },
               { label: "Pending workstreams", value: String(features.filter(f => f.status === "Pending").length), note: "Not present in current implementation", icon: "route" },
@@ -160,9 +159,9 @@ export default function ReviewDashboard() {
             <div className="mt-6 space-y-3">{roadmap.map((item,index)=><div key={item.day} className={`grid gap-3 rounded-2xl border p-5 sm:grid-cols-[100px_1fr] sm:items-center ${panel}`}><div><span className="text-xs font-semibold text-cyan-400">DAYS</span><p className="mt-1 text-lg font-semibold">{item.day}</p></div><div><div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-semibold">{item.title}</h3>{index===0&&<span className="rounded-full bg-cyan-400/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-wider text-cyan-300">Next up</span>}</div><p className={`mt-1 text-xs leading-5 ${muted}`}>{item.detail}</p></div></div>)}</div>
           </section>
 
-          <section className={`rounded-2xl border p-5 sm:p-7 ${panel}`}><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-cyan-400">Review conclusion</p><h2 className="mt-2 text-xl font-semibold">A credible foundation. The reasoning layer is next.</h2><p className={`mt-2 max-w-2xl text-sm leading-6 ${muted}`}>The first 11 days establish source normalization, evidence extraction boundaries, graph persistence and temporal retrieval. The next phase must prove end-to-end investigation quality with real citations, measured evaluation and controlled integrations.</p></div><a href="https://github.com/Uttej-0613/ChronoGraph/tree/Uttej" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium hover:border-cyan-400/50">Review source <Icon name="arrow" className="h-4 w-4"/></a></div></section>
+          <section className={`rounded-2xl border p-5 sm:p-7 ${panel}`}><div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-cyan-400">Review conclusion</p><h2 className="mt-2 text-xl font-semibold">A credible foundation. The reasoning layer is next.</h2><p className={`mt-2 max-w-2xl text-sm leading-6 ${muted}`}>The first 12 days establish source normalization, evidence extraction boundaries, graph persistence and temporal retrieval. The next phase must prove end-to-end investigation quality with real citations, measured evaluation and controlled integrations.</p></div><a href="https://github.com/Uttej-0613/ChronoGraph/tree/Uttej" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium hover:border-cyan-400/50">Review source <Icon name="arrow" className="h-4 w-4"/></a></div></section>
 
-          <footer className={`flex flex-wrap justify-between gap-3 border-t pt-5 text-[10px] ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-400"}`}><span>CHRONOGRAPH · MID-PROJECT REVIEW · DAY 11</span><span>Progress percentages describe schedule unless explicitly labelled otherwise.</span></footer>
+          <footer className={`flex flex-wrap justify-between gap-3 border-t pt-5 text-[10px] ${dark ? "border-white/10 text-slate-500" : "border-slate-200 text-slate-400"}`}><span>CHRONOGRAPH · MID-PROJECT REVIEW · DAY 12</span><span>Progress percentages describe schedule unless explicitly labelled otherwise.</span></footer>
         </div>
       </div>
     </div>
