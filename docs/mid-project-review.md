@@ -39,7 +39,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   a 100-path cap. Every edge must resolve to its source record and retain its
   evidence quote, source URI and verification status.
 
-## Partially verified / work in progress
+- Deterministic Day 13 query routing selects lexical evidence search, temporal\n  retrieval or multi-hop investigation paths using fixed route identifiers.\n- Evidence answer contracts require every claim to reference known evidence\n  IDs with source-record provenance, exact quotes, source URIs and verification\n  status; coverage gaps are represented separately.\n\n## Partially verified / work in progress
 
 - Live Slack, GitHub and Jira access: clients exist, but live credentials,
   source permissions and real workspace collection have not been verified.
@@ -68,7 +68,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 ## Progress calculation
 
-- 12 of 22 planned development days have elapsed: **about 55% schedule
+- 13 of 22 planned development days have elapsed: **about 59% schedule
   completion**.
 - This is not a feature-completion percentage. Feature completion is not
   represented as a single percentage because the repository has no agreed
