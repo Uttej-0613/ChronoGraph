@@ -6,7 +6,7 @@
 
 ## Mid-project review
 
-The Day 11 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
+The Day 13 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
 
 ## Why ChronoGraph?
 
