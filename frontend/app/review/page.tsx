@@ -24,7 +24,7 @@ const features: Feature[] = [
 ];
 
 const roadmap = [
-  { day: "13–14", title: "Query routing and answer contracts", detail: "Map supported question types to fixed graph queries; return structured answers, evidence and coverage gaps." },
+  { day: "14", title: "Investigation API orchestration", detail: "Connect deterministic route selection to bounded retrieval services through validated request and response models." },
   { day: "15–16", title: "Trust and identity", detail: "Alias-aware identity review, semantic validation workflow and explicit uncertainty handling." },
   { day: "17–18", title: "Frontend investigation workspace", detail: "Expose investigation paths through a bounded API and add graph/timeline exploration using real responses." },
   { day: "19–20", title: "Evaluation and hardening", detail: "Build a synthetic golden set, measure citation validity and extraction quality, test failure paths and resource limits." },
