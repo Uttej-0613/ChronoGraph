@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 12 multi-hop investigation paths.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing, bounded temporal retrieval and the bounded path-reconstruction service are implemented. Live model verification, a public investigation API and graph/timeline UI remain pending.
+> **Status: Day 13 query routing and answer contracts.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing, bounded temporal retrieval, multi-hop path retrieval, deterministic query routing and evidence-contract validation are implemented. Public API orchestration, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
@@ -89,7 +89,7 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Mocked-driver tests do not require Neo4j. See [Day 12 instructions](docs/day12.md).
 - This is a service-layer capability; a public HTTP route and graph visualization are not yet implemented.
 
-## Quick start
+## Day 13 capabilities\n\n- Deterministic routing to lexical evidence search, temporal event retrieval or bounded multi-hop investigation paths.\n- Stable entity IDs are required for path queries; unsupported questions fall back to lexical evidence search.\n- Strict answer contracts require each claim to cite known evidence IDs with source-record IDs, source URIs, exact quotes and verification status.\n- Explicit coverage gaps are represented separately; citations do not imply semantic truth.\n- No user-supplied Cypher, LLM-generated database queries or natural-language date inference. See [Day 13 instructions](docs/day13.md).\n- Query routing is a service layer; the public investigation API and natural-language answer synthesis remain pending.\n\n## Quick start
 
 Requires Python 3.12+.
 
@@ -109,7 +109,7 @@ Visit `http://127.0.0.1:8000/docs`. To test, run ` .\.venv\Scripts\python.exe -m
 | 1 | Mock-source ingestion, Airflow, LlamaIndex/local LLM extraction | Next.js/Tailwind evidence explorer |
 | 2 | Neo4j timestamped graph and Cypher audits | Evidence explorer and temporal retrieval |
 | Mid-review | Extraction accuracy and graph audit | Review dashboard and evidence explorer |
-| 3 | Multi-hop temporal query routing and read-only Cypher | Evidence-linked investigation results |
+| 3 | Query routing, evidence contracts and read-only graph retrieval | Evidence-linked investigation results |
 | 4 | Community summarization, conversational context | Refinement and final review |
 
 **Important:** sample records are synthetic, not actual Infotact history. See [architecture](docs/architecture.md) and [Day 1 instructions](docs/day1.md).
