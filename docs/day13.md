@@ -35,8 +35,8 @@ claim came from, not that the underlying claim is semantically true.
 From the backend directory:
 
 ```powershell
-.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_query_router.py -v
-.\\.venv\\Scripts\\python.exe -m pytest -q
+.\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_query_router.py -v
+.\.venv\\Scripts\\python.exe -m pytest -q
 ```
 
 The tests are deterministic and do not require Neo4j, external APIs, or an LLM.
