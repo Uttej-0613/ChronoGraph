@@ -89,7 +89,16 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Mocked-driver tests do not require Neo4j. See [Day 12 instructions](docs/day12.md).
 - This is a service-layer capability; a public HTTP route and graph visualization are not yet implemented.
 
-## Day 13 capabilities\n\n- Deterministic routing to lexical evidence search, temporal event retrieval or bounded multi-hop investigation paths.\n- Stable entity IDs are required for path queries; unsupported questions fall back to lexical evidence search.\n- Strict answer contracts require each claim to cite known evidence IDs with source-record IDs, source URIs, exact quotes and verification status.\n- Explicit coverage gaps are represented separately; citations do not imply semantic truth.\n- No user-supplied Cypher, LLM-generated database queries or natural-language date inference. See [Day 13 instructions](docs/day13.md).\n- Query routing is a service layer; the public investigation API and natural-language answer synthesis remain pending.\n\n## Quick start
+## Day 13 capabilities
+
+- Deterministic routing to lexical evidence search, temporal event retrieval or bounded multi-hop investigation paths.
+- Stable entity IDs are required for path queries; unsupported questions fall back to lexical evidence search.
+- Strict answer contracts require each claim to cite known evidence IDs with source-record IDs, source URIs, exact quotes and verification status.
+- Explicit coverage gaps are represented separately; citations do not imply semantic truth.
+- No user-supplied Cypher, LLM-generated database queries or natural-language date inference. See [Day 13 instructions](docs/day13.md).
+- Query routing is a service layer; the public investigation API and natural-language answer synthesis remain pending.
+
+## Quick start
 
 Requires Python 3.12+.
 
