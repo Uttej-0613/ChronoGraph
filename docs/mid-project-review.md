@@ -39,7 +39,13 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   a 100-path cap. Every edge must resolve to its source record and retain its
   evidence quote, source URI and verification status.
 
-- Deterministic Day 13 query routing selects lexical evidence search, temporal\n  retrieval or multi-hop investigation paths using fixed route identifiers.\n- Evidence answer contracts require every claim to reference known evidence\n  IDs with source-record provenance, exact quotes, source URIs and verification\n  status; coverage gaps are represented separately.\n\n## Partially verified / work in progress
+- Deterministic Day 13 query routing selects lexical evidence search, temporal
+  retrieval or multi-hop investigation paths using fixed route identifiers.
+- Evidence answer contracts require every claim to reference known evidence
+  IDs with source-record provenance, exact quotes, source URIs and verification
+  status; coverage gaps are represented separately.
+
+## Partially verified / work in progress
 
 - Live Slack, GitHub and Jira access: clients exist, but live credentials,
   source permissions and real workspace collection have not been verified.
@@ -51,13 +57,15 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   operational.
 - Integration quality: CI definitions and tests exist; the full release
   workflow and production operations still require verification.
-- Day 12 path retrieval is a service layer. It is not yet exposed through a
-  public HTTP investigation endpoint or rendered in a graph UI.
+- Day 12 path retrieval and Day 13 query routing/answer validation are service
+  layers. They are not yet exposed through a unified HTTP investigation API
+  or rendered in a graph UI.
 
 ## Not implemented yet
 
-- Natural-language query routing and answer synthesis over graph results.
-- Citation-grounded narrative answers and explicit coverage-gap reporting.
+- Natural-language answer synthesis over graph results, constrained by the
+  evidence contract.
+- Unified API orchestration connecting query plans to retrieval services.
 - Cross-source entity resolution, alias management and semantic
   review/promotion workflow.
 - Interactive graph canvas and timeline UI.
