@@ -1,4 +1,4 @@
-# Day 12 Mid-Project Review
+# Day 13 Mid-Project Review
 
 ## Scope and evidence
 
@@ -89,7 +89,7 @@ answer page in the current product UI.
 
 | Days | Milestone | Acceptance focus |
 | --- | --- | --- |
-| 13–14 | Query routing and answer contracts | Supported query types, fixed query templates, structured evidence-linked results |
+| 14 | Investigation API orchestration | Connect the router to existing retrieval services through validated request/response models |
 | 15–16 | Identity and trust workflow | Alias review, semantic validation, uncertainty and candidate status |
 | 17–18 | Investigation API and graph/timeline UI | Real API-backed graph and timeline views; no mock claims |
 | 19–20 | Evaluation and hardening | Synthetic golden set, citation checks, failure tests, resource limits |
