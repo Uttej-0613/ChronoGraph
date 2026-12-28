@@ -98,7 +98,17 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - No user-supplied Cypher, LLM-generated database queries or natural-language date inference. See [Day 13 instructions](docs/day13.md).
 - Query routing is a service layer; the public investigation API and natural-language answer synthesis remain pending.
 
-## Day 14 capabilities\n\n- Added `POST /api/v1/investigations` as the orchestration boundary for the Day 13 query router.\n- Routes requests to fixture-backed lexical evidence search, bounded Neo4j temporal events or bounded multi-hop paths.\n- Validates question length, entity IDs, timezone-aware date windows, source filters, result limits and traversal depth.\n- Returns structured results with stable evidence IDs, source-record IDs, source URIs, exact quotes, verification status and coverage gaps.\n- Uses read-only graph services; no caller-provided Cypher or generated narrative claims.\n- Graph configuration/connectivity failures return a generic 503 response. See [Day 14 instructions](docs/day14.md).\n- Graph routes require configured Neo4j. The lexical route uses synthetic local fixtures; live source ingestion and narrative answer synthesis remain separate work.\n\n## Quick start
+## Day 14 capabilities
+
+- Added `POST /api/v1/investigations` as the orchestration boundary for the Day 13 query router.
+- Routes requests to fixture-backed lexical evidence search, bounded Neo4j temporal events or bounded multi-hop paths.
+- Validates question length, entity IDs, timezone-aware date windows, source filters, result limits and traversal depth.
+- Returns structured results with stable evidence IDs, source-record IDs, source URIs, exact quotes, verification status and coverage gaps.
+- Uses read-only graph services; no caller-provided Cypher or generated narrative claims.
+- Graph configuration/connectivity failures return a generic 503 response. See [Day 14 instructions](docs/day14.md).
+- Graph routes require configured Neo4j. The lexical route uses synthetic local fixtures; live source ingestion and narrative answer synthesis remain separate work.
+
+## Quick start
 
 Requires Python 3.12+.
 
