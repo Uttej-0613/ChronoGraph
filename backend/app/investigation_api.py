@@ -107,7 +107,7 @@ def create_investigation(request: InvestigationRequest) -> InvestigationResponse
     if request.entity_id and plan.entity_id and request.entity_id != plan.entity_id:
         raise HTTPException(status_code=422, detail="Conflicting entity IDs were supplied")
 
-    evidence: list[EvidenceReference] = []
+    evidence_by_id: dict[str, EvidenceReference] = {}
     gaps: list[str] = []
     result: dict[str, Any]
     truncated = False
@@ -122,9 +122,10 @@ def create_investigation(request: InvestigationRequest) -> InvestigationResponse
             records = [r for r in records if r.occurred_at < request.end_at]
         records = records[:request.limit]
         for record in records:
-            evidence.append(_evidence(
+            item = _evidence(
                 record.id, record.source_uri, record.content, "original_source_record"
-            ))
+            )
+            evidence_by_id[item.evidence_id] = item
         result = {
             "records": [record.model_dump(mode="json") for record in records],
             "count": len(records),
@@ -144,13 +145,14 @@ def create_investigation(request: InvestigationRequest) -> InvestigationResponse
                 ))
                 events = [asdict(event) for event in graph_result.events]
                 for event in graph_result.events:
-                    evidence.append(_evidence(
+                    item = _evidence(
                         event.source.get("id", ""),
                         event.source.get("source_uri", ""),
                         event.evidence,
                         event.verification,
                         event.id,
-                    ))
+                    )
+                    evidence_by_id[item.evidence_id] = item
                 result = {"events": events, "count": len(events)}
                 truncated = graph_result.truncated_possible
                 if not events:
@@ -172,13 +174,14 @@ def create_investigation(request: InvestigationRequest) -> InvestigationResponse
                 paths = [asdict(path) for path in graph_result.paths]
                 for path in graph_result.paths:
                     for step in path.steps:
-                        evidence.append(_evidence(
+                        item = _evidence(
                             step.source.get("id", ""),
                             step.source.get("source_uri", ""),
                             step.evidence,
                             step.verification,
                             step.relationship_id,
-                        ))
+                        )
+                        evidence_by_id[item.evidence_id] = item
                 result = {"paths": paths, "count": len(paths)}
                 truncated = graph_result.truncated_possible
                 if not paths:
@@ -199,6 +202,7 @@ def create_investigation(request: InvestigationRequest) -> InvestigationResponse
 
     # The API returns evidence, not generated claims. The shared contract still
     # validates every evidence reference before anything is serialized.
+    evidence = list(evidence_by_id.values())
     try:
         validate_grounded_answer(GroundedAnswer((), tuple(evidence), tuple(gaps)))
     except ValueError as exc:
