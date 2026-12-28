@@ -22,7 +22,7 @@ class QueryRouterTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_plan(plan)
 
-    def test_routes_temporal_question(self):
+    def test_routes_natural_language_connection_question(self):\n        plan = route_query(QueryRequest(f"How is this connected? {ENTITY}"))\n        self.assertEqual(plan.query_type, QueryType.INVESTIGATION_PATHS)\n        self.assertEqual(plan.entity_id, ENTITY)\n\n    def test_routes_temporal_question(self):
         plan = route_query(QueryRequest("Show the timeline of architecture decisions"))
         self.assertEqual(plan.query_type, QueryType.TEMPORAL_EVENTS)
 
