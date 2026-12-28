@@ -42,6 +42,8 @@ class QueryRouterTests(unittest.TestCase):
             QueryRequest("valid", limit=0),
             QueryRequest("valid", limit=True),
             QueryRequest("valid", source_type="unknown"),
+            QueryRequest("valid", entity_id="Person:1"),
+            QueryRequest(f"question {ENTITY}", entity_id="entity:" + "b" * 64),
         ]
         for request in invalid:
             with self.subTest(request=request), self.assertRaises(ValueError):
