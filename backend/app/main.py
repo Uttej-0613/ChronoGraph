@@ -1,11 +1,16 @@
-"""Minimal evidence API: no graph extraction or LLM calls on Day 1."""
-
+"""Evidence and investigation API entry point."""
 from fastapi import FastAPI, HTTPException, Query
 
 from .schemas import RecordList, SourceRecord, SourceType
 from .storage import load_records
+from .investigation_api import router as investigation_router
 
-app = FastAPI(title="ChronoGraph API", version="0.1.0", description="Temporal GraphRAG research prototype")
+app = FastAPI(
+    title="ChronoGraph API",
+    version="0.2.0",
+    description="Evidence-first temporal investigation API",
+)
+app.include_router(investigation_router)
 
 
 @app.get("/health")
@@ -33,8 +38,10 @@ def get_record(record_id: str) -> SourceRecord:
 
 
 @app.get("/api/v1/search", response_model=RecordList)
-def search_evidence(q: str = Query(min_length=1, max_length=500),
-                    source_type: SourceType | None = None) -> RecordList:
+def search_evidence(
+    q: str = Query(min_length=1, max_length=500),
+    source_type: SourceType | None = None,
+) -> RecordList:
     from .search import search_records
     items = search_records(load_records(), q, source_type)
     return RecordList(items=items, count=len(items))
