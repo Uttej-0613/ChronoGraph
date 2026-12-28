@@ -33,6 +33,7 @@ class QueryRequest:
     text: str
     source_type: str | None = None
     limit: int = 50
+    entity_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,12 @@ def route_query(request: QueryRequest) -> QueryPlan:
 
     normalized = " ".join(text.casefold().split())
     entity_match = _ENTITY_ID.search(normalized)
-    entity_id = entity_match.group(0) if entity_match else None
+    embedded_entity_id = entity_match.group(0) if entity_match else None
+    if request.entity_id is not None and not _ENTITY_ID.fullmatch(request.entity_id):
+        raise ValueError("entity_id must use entity:<64 lowercase hex> format")
+    if request.entity_id and embedded_entity_id and request.entity_id != embedded_entity_id:
+        raise ValueError("conflicting entity IDs were supplied")
+    entity_id = request.entity_id or embedded_entity_id
 
     if any(term in normalized for term in _PATH_TERMS):
         query_type = QueryType.INVESTIGATION_PATHS
