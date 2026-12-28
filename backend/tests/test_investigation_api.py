@@ -1,4 +1,3 @@
-from datetime import datetime, timezone
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -6,7 +5,8 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.query_router import QueryType
 from app.temporal_queries import TemporalEvent, TemporalQueryResult
-from app.investigation_paths import InvestigationPath, InvestigationPath, InvestigationResult, InvestigationStep
+from app.graph_connection import GraphConfigurationError
+from app.investigation_paths import InvestigationPath, InvestigationResult, InvestigationStep
 
 client = TestClient(app)
 ENTITY = "entity:" + "a" * 64
@@ -118,7 +118,7 @@ def test_rejects_invalid_request_bounds_and_extra_fields():
 
 def test_graph_configuration_failure_is_reported_as_service_unavailable():
     with patch("app.investigation_api.GraphSettings.from_env",
-               side_effect=__import__("app.graph_connection", fromlist=["GraphConfigurationError"]).GraphConfigurationError("missing")):
+               side_effect=GraphConfigurationError("missing")):
         response = client.post("/api/v1/investigations", json={
             "question": "Show the timeline of decisions"
         })
