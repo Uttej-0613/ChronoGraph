@@ -89,15 +89,12 @@ def _evidence(source_record_id: str, source_uri: str, quote: str,
 @router.post("/api/v1/investigations", response_model=InvestigationResponse)
 def create_investigation(request: InvestigationRequest) -> InvestigationResponse:
     """Route and execute one bounded investigation; return source-linked results."""
-    routing_text = request.question
-    if request.entity_id:
-        routing_text = f"{routing_text} {request.entity_id}"
-
     try:
         plan = route_query(QueryRequest(
-            text=routing_text,
+            text=request.question,
             source_type=request.source_type.value if request.source_type else None,
             limit=request.limit,
+            entity_id=request.entity_id,
         ))
         validate_plan(plan)
     except ValueError as exc:
