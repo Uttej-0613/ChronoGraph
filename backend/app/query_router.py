@@ -13,7 +13,7 @@ MAX_QUERY_LENGTH = 500
 _ENTITY_ID = re.compile(r"\bentity:[0-9a-f]{64}\b")
 _PATH_TERMS = (
     "how connected", "connection path", "relationship path", "chain of",
-    "path between", "investigation path", "multi-hop", "multihop",
+    "path between", "investigation path", "multi-hop", "multihop",\n    "how is this connected", "how are these connected", "connection between", "connected to",
 )
 _TEMPORAL_TERMS = (
     "timeline", "chronology", "chronological", "sequence of events",
