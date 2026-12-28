@@ -1,4 +1,4 @@
-# Day 13 Mid-Project Review
+# Day 14 Mid-Project Review
 
 ## Scope and evidence
 
@@ -44,6 +44,10 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 - Evidence answer contracts require every claim to reference known evidence
   IDs with source-record provenance, exact quotes, source URIs and verification
   status; coverage gaps are represented separately.
+- Unified FastAPI investigation endpoint routes requests to lexical evidence,
+  bounded temporal retrieval or bounded multi-hop paths. It validates request
+  bounds and returns structured source-linked evidence without generating
+  unsupported narrative claims.
 
 ## Partially verified / work in progress
 
@@ -57,15 +61,14 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   operational.
 - Integration quality: CI definitions and tests exist; the full release
   workflow and production operations still require verification.
-- Day 12 path retrieval and Day 13 query routing/answer validation are service
-  layers. They are not yet exposed through a unified HTTP investigation API
-  or rendered in a graph UI.
+- The investigation endpoint is implemented, but a reproducible live Neo4j
+  end-to-end run is still required. The frontend does not yet consume this API
+  for graph/timeline exploration.
 
 ## Not implemented yet
 
 - Natural-language answer synthesis over graph results, constrained by the
   evidence contract.
-- Unified API orchestration connecting query plans to retrieval services.
 - Cross-source entity resolution, alias management and semantic
   review/promotion workflow.
 - Interactive graph canvas and timeline UI.
@@ -76,7 +79,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 ## Progress calculation
 
-- 13 of 22 planned development days have elapsed: **about 59% schedule
+- 14 of 22 planned development days have elapsed: **about 64% schedule
   completion**.
 - This is not a feature-completion percentage. Feature completion is not
   represented as a single percentage because the repository has no agreed
@@ -93,13 +96,12 @@ example query shortcuts, chronological result rendering and loading/error
 states. There is no graph canvas, timeline visualization or conversational
 answer page in the current product UI.
 
-## Next 10 days: proposed roadmap
+## Next 8 days: proposed roadmap
 
 | Days | Milestone | Acceptance focus |
 | --- | --- | --- |
-| 14 | Investigation API orchestration | Connect the router to existing retrieval services through validated request/response models |
 | 15–16 | Identity and trust workflow | Alias review, semantic validation, uncertainty and candidate status |
-| 17–18 | Investigation API and graph/timeline UI | Real API-backed graph and timeline views; no mock claims |
+| 17–18 | Frontend investigation workspace | Real API-backed graph and timeline views; no mock claims |
 | 19–20 | Evaluation and hardening | Synthetic golden set, citation checks, failure tests, resource limits |
 | 21–22 | Release readiness | Reproducible setup, end-to-end demo, security review and documentation |
 
