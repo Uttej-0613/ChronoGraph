@@ -2,11 +2,11 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 13 query routing and answer contracts.** Ingestion, candidate extraction, the evidence UI, Neo4j schema, transactional graph importing, bounded temporal retrieval, multi-hop path retrieval, deterministic query routing and evidence-contract validation are implemented. Public API orchestration, live model verification and graph/timeline UI remain pending.
+> **Status: Day 14 investigation API orchestration.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
-The Day 13 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
+The Day 14 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
 
 ## Why ChronoGraph?
 
@@ -98,7 +98,7 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - No user-supplied Cypher, LLM-generated database queries or natural-language date inference. See [Day 13 instructions](docs/day13.md).
 - Query routing is a service layer; the public investigation API and natural-language answer synthesis remain pending.
 
-## Quick start
+## Day 14 capabilities\n\n- Added `POST /api/v1/investigations` as the orchestration boundary for the Day 13 query router.\n- Routes requests to fixture-backed lexical evidence search, bounded Neo4j temporal events or bounded multi-hop paths.\n- Validates question length, entity IDs, timezone-aware date windows, source filters, result limits and traversal depth.\n- Returns structured results with stable evidence IDs, source-record IDs, source URIs, exact quotes, verification status and coverage gaps.\n- Uses read-only graph services; no caller-provided Cypher or generated narrative claims.\n- Graph configuration/connectivity failures return a generic 503 response. See [Day 14 instructions](docs/day14.md).\n- Graph routes require configured Neo4j. The lexical route uses synthetic local fixtures; live source ingestion and narrative answer synthesis remain separate work.\n\n## Quick start
 
 Requires Python 3.12+.
 
