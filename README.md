@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 14 investigation API orchestration.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
+> **Status: Day 15 human-reviewed entity alias resolution.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
@@ -107,6 +107,14 @@ Vector retrieval finds semantically relevant fragments, but temporal and relatio
 - Uses read-only graph services; no caller-provided Cypher or generated narrative claims.
 - Graph configuration/connectivity failures return a generic 503 response. See [Day 14 instructions](docs/day14.md).
 - Graph routes require configured Neo4j. The lexical route uses synthetic local fixtures; live source ingestion and narrative answer synthesis remain separate work.
+
+## Day 15 capabilities
+
+- Added a typed, kind-scoped alias proposal and review model with pending, approved and rejected states.
+- Unicode-normalized alias lookup only uses explicitly approved mappings; pending and rejected candidates never resolve identities.
+- Conflicting approved mappings fail closed. No fuzzy matching, automatic identity merges or graph rewrites are performed.
+- Review decisions require a reviewer identity and retain source-record references. The current review layer is in-memory and is not yet a persisted or authenticated workflow.
+- See [Day 15 instructions](docs/day15.md) for scope, safety boundaries and tests.
 
 ## Quick start
 
