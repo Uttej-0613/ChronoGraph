@@ -99,3 +99,31 @@ def test_composed_and_decomposed_unicode_aliases_match():
     composed = "\u00c9quipe"
     decomposed = "E\u0301quipe"
     assert normalize_alias(composed) == normalize_alias(decomposed)
+
+
+def test_same_alias_can_resolve_independently_by_entity_kind():
+    technology = decide_alias(
+        proposal(alias="Atlas", canonical="Atlas Platform", kind="Technology"),
+        ReviewStatus.APPROVED, "reviewer-tech",
+    )
+    person = decide_alias(
+        proposal(alias="Atlas", canonical="Atlas Rivera", kind="Person"),
+        ReviewStatus.APPROVED, "reviewer-person",
+    )
+
+    assert resolve_entity_name("Atlas", "Technology", [technology, person]) == (
+        entity_id(Entity(name="Atlas Platform", kind="Technology"))
+    )
+    assert resolve_entity_name("Atlas", "Person", [technology, person]) == (
+        entity_id(Entity(name="Atlas Rivera", kind="Person"))
+    )
+
+
+def test_alias_cannot_overwrite_an_existing_canonical_name():
+    first = decide_alias(proposal(), ReviewStatus.APPROVED, "reviewer-1")
+    second = decide_alias(
+        proposal(alias="Google Cloud Platform", canonical="Google Cloud Provider"),
+        ReviewStatus.APPROVED, "reviewer-2",
+    )
+    with pytest.raises(ValueError, match="conflicting approved aliases"):
+        build_alias_index([first, second])
