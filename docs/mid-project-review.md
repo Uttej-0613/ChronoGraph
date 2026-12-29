@@ -48,6 +48,9 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   bounded temporal retrieval or bounded multi-hop paths. It validates request
   bounds and returns structured source-linked evidence without generating
   unsupported narrative claims.
+- Human-reviewed entity alias proposal model with kind-scoped normalization,
+  pending/approved/rejected decisions and conflict-safe approved resolution.
+  Review decisions are currently in-memory, not durable or authenticated.
 
 ## Partially verified / work in progress
 
@@ -69,8 +72,8 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 - Natural-language answer synthesis over graph results, constrained by the
   evidence contract.
-- Cross-source entity resolution, alias management and semantic
-  review/promotion workflow.
+- Persistent and authenticated alias review queue, immutable decision audit,
+  tenant isolation and safe graph identity promotion.
 - Interactive graph canvas and timeline UI.
 - Tenant-aware authorization, original-source permission enforcement,
   production authentication and deployment monitoring.
@@ -79,7 +82,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 ## Progress calculation
 
-- 14 of 22 planned development days have elapsed: **about 64% schedule
+- 15 of 22 planned development days have elapsed: **about 68% schedule
   completion**.
 - This is not a feature-completion percentage. Feature completion is not
   represented as a single percentage because the repository has no agreed
@@ -96,11 +99,12 @@ example query shortcuts, chronological result rendering and loading/error
 states. There is no graph canvas, timeline visualization or conversational
 answer page in the current product UI.
 
-## Next 7 days: proposed roadmap
+## Remaining roadmap
 
 | Days | Milestone | Acceptance focus |
 | --- | --- | --- |
-| 15–16 | Identity and trust workflow | Alias review, semantic validation, uncertainty and candidate status |
+| 15 | Entity alias review foundation | Kind-scoped aliases, explicit reviewer decisions and conflict rejection |
+| 16 | Persistent trust workflow | Durable audit history, reviewer authorization and graph-promotion design |
 | 17–18 | Frontend investigation workspace | Real API-backed graph and timeline views; no mock claims |
 | 19–20 | Evaluation and hardening | Synthetic golden set, citation checks, failure tests, resource limits |
 | 21–22 | Release readiness | Reproducible setup, end-to-end demo, security review and documentation |
