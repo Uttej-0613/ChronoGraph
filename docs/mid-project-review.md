@@ -1,4 +1,4 @@
-# Day 14 Mid-Project Review
+# Day 15 Mid-Project Review
 
 ## Scope and evidence
 
@@ -96,7 +96,7 @@ example query shortcuts, chronological result rendering and loading/error
 states. There is no graph canvas, timeline visualization or conversational
 answer page in the current product UI.
 
-## Next 8 days: proposed roadmap
+## Next 7 days: proposed roadmap
 
 | Days | Milestone | Acceptance focus |
 | --- | --- | --- |
