@@ -5,6 +5,7 @@ explicit review decision before exposing an alias-to-canonical mapping.
 """
 from __future__ import annotations
 
+import re
 import unicodedata
 from enum import Enum
 from typing import Iterable
@@ -34,8 +35,9 @@ class AliasProposal(BaseModel):
     @field_validator("source_record_ids")
     @classmethod
     def unique_sources(cls, value):
-        if any(not item.strip() for item in value) or len(set(value)) != len(value):
-            raise ValueError("source_record_ids must be non-empty and unique")
+        if (any(not re.fullmatch(r"[a-z0-9][a-z0-9:_-]{0,255}", item) for item in value)
+                or len(set(value)) != len(value)):
+            raise ValueError("source_record_ids must be valid, non-empty and unique")
         return value
 
     @model_validator(mode="after")
