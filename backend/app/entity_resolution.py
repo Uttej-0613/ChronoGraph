@@ -51,7 +51,7 @@ def normalize_alias(value: str) -> str:
     """Unicode NFC + casefold + collapsed whitespace; punctuation is retained."""
     if not isinstance(value, str):
         raise ValueError("alias must be a string")
-    normalized = " ".join(unicodedata.normalize("NFC", value).casefold().split())
+    normalized = " ".join(unicodedata.normalize("NFC", value.casefold()).split())
     if not normalized or len(normalized) > 256:
         raise ValueError("alias must contain 1 to 256 normalized characters")
     return normalized
