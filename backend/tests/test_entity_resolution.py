@@ -1,0 +1,61 @@
+from dataclasses import replace
+
+import pytest
+from pydantic import ValidationError
+
+from app.entity_resolution import (
+    AliasProposal, ReviewStatus, build_alias_index, decide_alias,
+    normalize_alias, resolve_entity_name,
+)
+from app.temporal_graph import entity_id
+from app.extraction import Entity
+
+def proposal(alias="GCP", canonical="Google Cloud Platform", kind="Technology"):
+    return AliasProposal(alias=alias, canonical_name=canonical, kind=kind,
+                         source_record_ids=("slack:1", "github:2"))
+
+def test_normalization_is_unicode_casefolded_and_whitespace_collapsed():
+    assert normalize_alias("  ＧＣＰ  ") == "ｇｃｐ"
+    assert normalize_alias("Google   Cloud") == "google cloud"
+
+def test_pending_proposal_does_not_resolve_identity():
+    item = proposal()
+    assert resolve_entity_name("GCP", "Technology", [item]) is None
+
+def test_approved_alias_resolves_to_provisional_canonical_id():
+    item = decide_alias(proposal(), ReviewStatus.APPROVED, "reviewer-1", "Same platform.")
+    expected = entity_id(Entity(name="Google Cloud Platform", kind="Technology"))
+    assert resolve_entity_name("gcp", "Technology", [item]) == expected
+    assert resolve_entity_name("Google Cloud Platform", "Technology", [item]) == expected
+
+def test_rejected_proposal_never_resolves():
+    item = decide_alias(proposal(), ReviewStatus.REJECTED, "reviewer-1", "Different product.")
+    assert resolve_entity_name("GCP", "Technology", [item]) is None
+
+def test_kind_scope_prevents_cross_type_merge():
+    item = decide_alias(proposal(kind="Technology"), ReviewStatus.APPROVED, "reviewer")
+    assert resolve_entity_name("GCP", "Person", [item]) is None
+
+def test_conflicting_approved_aliases_fail_closed():
+    first = decide_alias(proposal(canonical="Google Cloud Platform"),
+                         ReviewStatus.APPROVED, "reviewer")
+    second = decide_alias(proposal(canonical="Google Cloud Provider"),
+                          ReviewStatus.APPROVED, "reviewer")
+    with pytest.raises(ValueError, match="conflicting approved aliases"):
+        build_alias_index([first, second])
+
+def test_only_pending_proposals_can_be_reviewed_twice():
+    item = decide_alias(proposal(), ReviewStatus.APPROVED, "reviewer")
+    with pytest.raises(ValueError, match="only pending"):
+        decide_alias(item, ReviewStatus.REJECTED, "reviewer-2")
+
+def test_decision_requires_reviewer():
+    with pytest.raises(ValueError, match="reviewer"):
+        AliasProposal(alias="GCP", canonical_name="Google Cloud Platform",
+                      kind="Technology", source_record_ids=("slack:1",),
+                      status=ReviewStatus.APPROVED)
+
+def test_duplicate_or_empty_source_ids_are_rejected():
+    with pytest.raises(ValidationError):
+        AliasProposal(alias="GCP", canonical_name="Google Cloud Platform",
+                      kind="Technology", source_record_ids=("slack:1", "slack:1"))
