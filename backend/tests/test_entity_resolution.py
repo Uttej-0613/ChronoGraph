@@ -83,3 +83,19 @@ def test_alias_review_is_immutable_and_preserves_provenance():
     assert approved.status == ReviewStatus.APPROVED
     assert approved.source_record_ids == pending.source_record_ids
     assert approved.reviewer == "reviewer-1"
+
+
+def test_normalization_is_nfc_after_casefold_and_idempotent():
+    import unicodedata
+
+    # U+0130 casefolds to a base character plus a combining dot.
+    value = "\u0130"
+    normalized = normalize_alias(value)
+    assert normalized == unicodedata.normalize("NFC", value.casefold())
+    assert normalize_alias(normalized) == normalized
+
+
+def test_composed_and_decomposed_unicode_aliases_match():
+    composed = "\u00c9quipe"
+    decomposed = "E\u0301quipe"
+    assert normalize_alias(composed) == normalize_alias(decomposed)
