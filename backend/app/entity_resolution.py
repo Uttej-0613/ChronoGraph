@@ -64,8 +64,11 @@ def decide_alias(proposal: AliasProposal, status: ReviewStatus, reviewer: str,
         raise ValueError("review decision must be approved or rejected")
     if not isinstance(reviewer, str) or not reviewer.strip():
         raise ValueError("reviewer is required")
-    return proposal.model_copy(update={
-        "status": status, "reviewer": reviewer.strip(), "review_note": note
+    return AliasProposal.model_validate({
+        **proposal.model_dump(),
+        "status": status,
+        "reviewer": reviewer.strip(),
+        "review_note": note,
     })
 
 
