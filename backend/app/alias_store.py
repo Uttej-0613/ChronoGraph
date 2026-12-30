@@ -25,8 +25,9 @@ class SQLiteAliasStore:
 
     def __init__(self, database_path: str | Path):
         self.database_path = str(database_path)
-        if self.database_path != ":memory:":
-            Path(self.database_path).parent.mkdir(parents=True, exist_ok=True)
+        if self.database_path == ":memory:":
+            raise ValueError("SQLiteAliasStore requires a file-backed database for durability")
+        Path(self.database_path).parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
     def _connect(self) -> sqlite3.Connection:
@@ -104,7 +105,7 @@ class SQLiteAliasStore:
                     proposal_id,
                     proposal.alias,
                     proposal.canonical_name,
-                    proposal.kind.value,
+                    proposal.kind,
                     json.dumps(proposal.source_record_ids),
                     ReviewStatus.PENDING.value,
                     created_at,
