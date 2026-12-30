@@ -1,4 +1,4 @@
-# Day 15 Mid-Project Review
+# Day 16 Mid-Project Review
 
 ## Scope and evidence
 
@@ -50,7 +50,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
   unsupported narrative claims.
 - Human-reviewed entity alias proposal model with kind-scoped normalization,
   pending/approved/rejected decisions and conflict-safe approved resolution.
-  Review decisions are currently in-memory, not durable or authenticated.
+  Review decisions now have a file-backed SQLite persistence layer and an append-only decision event written atomically with the state change. Reviewer identities are still caller-supplied strings, not authenticated principals.
 
 ## Partially verified / work in progress
 
@@ -72,8 +72,8 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 - Natural-language answer synthesis over graph results, constrained by the
   evidence contract.
-- Persistent and authenticated alias review queue, immutable decision audit,
-  tenant isolation and safe graph identity promotion.
+- Authenticated reviewer authorization, tenant isolation, a shared multi-instance
+  database, API/UI integration and safe graph identity promotion.
 - Interactive graph canvas and timeline UI.
 - Tenant-aware authorization, original-source permission enforcement,
   production authentication and deployment monitoring.
@@ -82,7 +82,7 @@ behind enterprise architecture changes using Slack, GitHub and Jira history.
 
 ## Progress calculation
 
-- 15 of 22 planned development days have elapsed: **about 68% schedule
+- 16 of 22 planned development days have elapsed: **about 73% schedule
   completion**.
 - This is not a feature-completion percentage. Feature completion is not
   represented as a single percentage because the repository has no agreed
@@ -104,7 +104,7 @@ answer page in the current product UI.
 | Days | Milestone | Acceptance focus |
 | --- | --- | --- |
 | 15 | Entity alias review foundation | Kind-scoped aliases, explicit reviewer decisions and conflict rejection |
-| 16 | Persistent trust workflow | Durable audit history, reviewer authorization and graph-promotion design |
+| 16 | Persistent trust workflow | Durable SQLite queue and atomic audit history implemented; authentication and graph promotion remain pending |
 | 17–18 | Frontend investigation workspace | Real API-backed graph and timeline views; no mock claims |
 | 19–20 | Evaluation and hardening | Synthetic golden set, citation checks, failure tests, resource limits |
 | 21–22 | Release readiness | Reproducible setup, end-to-end demo, security review and documentation |
