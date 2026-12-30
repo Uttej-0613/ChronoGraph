@@ -2,11 +2,20 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 15 human-reviewed entity alias resolution.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
+> **Status: Day 16 durable alias review persistence.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
 The Day 14 review dashboard is available at **[`/review`](frontend/app/review/page.tsx)** when the frontend is running. It summarizes implemented, in-progress and pending work based on the current `Uttej` branch. The detailed evidence audit and next-11-day roadmap are documented in [docs/mid-project-review.md](docs/mid-project-review.md).
+
+
+## Day 16 capabilities
+
+- Durable SQLite-backed storage for pending entity-alias proposals, including entity kind and source-record provenance.
+- Atomic review decisions with an append-only audit event written in the same transaction.
+- Status-filtered review queue reads, indexed lookup, and a conditional update that prevents a proposal from being decided twice.
+- File-backed SQLite is required for durability; authentication, tenant isolation, a multi-instance database, API/UI integration and Neo4j graph promotion remain future work.
+- See [Day 16 instructions](docs/day16.md).
 
 ## Why ChronoGraph?
 
