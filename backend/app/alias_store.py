@@ -125,7 +125,7 @@ class SQLiteAliasStore:
         return proposal_id
 
     def get(self, proposal_id: str) -> AliasProposal | None:
-        with self._connect() as connection:
+        with self._session() as connection:
             row = connection.execute(
                 "SELECT * FROM alias_proposals WHERE proposal_id = ?",
                 (proposal_id,),
@@ -133,7 +133,7 @@ class SQLiteAliasStore:
         return self._to_model(row) if row else None
 
     def list(self, status: ReviewStatus | None = None) -> list[AliasProposal]:
-        with self._connect() as connection:
+        with self._session() as connection:
             if status is None:
                 rows = connection.execute(
                     "SELECT * FROM alias_proposals ORDER BY created_at, proposal_id"
@@ -158,7 +158,7 @@ class SQLiteAliasStore:
         A conditional update ensures two concurrent reviewers cannot both decide
         the same pending proposal. The audit event is committed with the decision.
         """
-        with self._connect() as connection:
+        with self._session() as connection:
             connection.execute("BEGIN IMMEDIATE")
             row = connection.execute(
                 "SELECT * FROM alias_proposals WHERE proposal_id = ?",
@@ -209,7 +209,7 @@ class SQLiteAliasStore:
 
     def audit_events(self, proposal_id: str) -> list[dict[str, Any]]:
         """Return ordered audit events; callers cannot mutate stored history."""
-        with self._connect() as connection:
+        with self._session() as connection:
             rows = connection.execute(
                 """
                 SELECT previous_status, new_status, reviewer, review_note, occurred_at
