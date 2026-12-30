@@ -86,3 +86,8 @@ def test_only_pending_proposals_can_be_created(tmp_path):
 
     with pytest.raises(ValueError, match="only pending"):
         store.create(reviewed)
+
+
+def test_in_memory_database_is_rejected_to_preserve_durability_contract():
+    with pytest.raises(ValueError, match="file-backed database"):
+        SQLiteAliasStore(":memory:")
