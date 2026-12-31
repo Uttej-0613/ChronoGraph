@@ -4,6 +4,7 @@ from fastapi import FastAPI, HTTPException, Query
 from .schemas import RecordList, SourceRecord, SourceType
 from .storage import load_records
 from .investigation_api import router as investigation_router
+from .alias_review_api import router as alias_review_router
 
 app = FastAPI(
     title="ChronoGraph API",
@@ -11,6 +12,7 @@ app = FastAPI(
     description="Evidence-first temporal investigation API",
 )
 app.include_router(investigation_router)
+app.include_router(alias_review_router)
 
 
 @app.get("/health")
