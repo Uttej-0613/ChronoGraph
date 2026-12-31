@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 16 durable alias review persistence.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
+> **Status: Day 17 protected alias review API.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
@@ -14,8 +14,15 @@ The Day 14 review dashboard is available at **[`/review`](frontend/app/review/pa
 - Durable SQLite-backed storage for pending entity-alias proposals, including entity kind and source-record provenance.
 - Atomic review decisions with an append-only audit event written in the same transaction.
 - Status-filtered review queue reads, indexed lookup, and a conditional update that prevents a proposal from being decided twice.
-- File-backed SQLite is required for durability; authentication, tenant isolation, a multi-instance database, API/UI integration and Neo4j graph promotion remain future work.
+- File-backed SQLite is required for durability; the API-key-protected review routes are now available; per-user identity, tenant isolation, a multi-instance database, frontend integration and Neo4j graph promotion remain future work.
 - See [Day 16 instructions](docs/day16.md).
+
+## Day 17 capabilities
+
+- Added API-key-protected routes to create and list alias proposals, approve or reject them, and inspect audit history.
+- Every route requires `X-Review-API-Key` and `X-Reviewer-ID`; the API fails closed when `CHRONOGRAPH_REVIEW_API_KEY` is missing.
+- Configure `CHRONOGRAPH_ALIAS_DB_PATH` for the SQLite file location. See [Day 17 instructions](docs/day17.md).
+- The reviewer header is caller-supplied and is not proof of an individual identity; production SSO/RBAC and tenant isolation remain pending.
 
 ## Why ChronoGraph?
 
