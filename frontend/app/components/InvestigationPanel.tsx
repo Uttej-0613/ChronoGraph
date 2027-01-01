@@ -20,6 +20,15 @@ type Investigation = {
 };
 type Turn = { question: string; data?: Investigation; error?: string };
 
+function safeSourceUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function InvestigationPanel() {
   const [question, setQuestion] = useState("");
   const [entityId, setEntityId] = useState("");
@@ -133,7 +142,7 @@ export default function InvestigationPanel() {
             <div key={item.evidence_id} className="rounded-lg border border-slate-700 p-4">
               <p className="text-xs text-slate-500">{item.source_record_id} · {item.verification}</p>
               <blockquote className="mt-2 whitespace-pre-wrap break-words border-l-2 border-cyan-400 pl-3 text-sm leading-6 text-slate-200">{item.quote}</blockquote>
-              <a href={item.source_uri} target="_blank" rel="noreferrer" className="mt-3 inline-block break-all text-xs text-cyan-300 underline">Open source record</a>
+              {safeSourceUrl(item.source_uri) ? <a href={safeSourceUrl(item.source_uri) ?? undefined} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block break-all text-xs text-cyan-300 underline">Open source record</a> : <p className="mt-3 break-all text-xs text-slate-500">Source URI: {item.source_uri}</p>}
             </div>
           )}</div> : <p className="mt-2 text-sm text-slate-400">No evidence was returned. Absence of evidence is not proof.</p>}
           {turn.data.coverage_gaps.length > 0 && <div className="mt-5 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
