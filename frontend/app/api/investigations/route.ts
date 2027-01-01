@@ -23,7 +23,11 @@ function validDate(value: unknown): value is string {
 export async function POST(request: NextRequest) {
   let body: InvestigationInput;
   try {
-    body = await request.json() as InvestigationInput;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Request body must be a JSON object." }, { status: 400 });
+    }
+    body = parsed as InvestigationInput;
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
