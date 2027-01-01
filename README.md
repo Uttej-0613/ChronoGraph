@@ -2,7 +2,7 @@
 
 **Temporal GraphRAG for Enterprise Forensics** — an evidence-first system for exploring the people, decisions, technologies, and chronology behind enterprise architecture changes.
 
-> **Status: Day 17 protected alias review API.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
+> **Status: Day 18 source-linked investigation workspace.** ChronoGraph now exposes a unified FastAPI investigation endpoint that routes requests to lexical evidence search, bounded temporal graph retrieval or multi-hop investigation paths. Results retain source IDs, URIs, exact quotes and verification status. Narrative answer synthesis, live model verification and graph/timeline UI remain pending.
 
 ## Mid-project review
 
@@ -16,6 +16,13 @@ The Day 14 review dashboard is available at **[`/review`](frontend/app/review/pa
 - Status-filtered review queue reads, indexed lookup, and a conditional update that prevents a proposal from being decided twice.
 - File-backed SQLite is required for durability; the API-key-protected review routes are now available; per-user identity, tenant isolation, a multi-instance database, frontend integration and Neo4j graph promotion remain future work.
 - See [Day 16 instructions](docs/day16.md).
+
+## Day 18 capabilities
+
+- Added a same-origin Next.js proxy for the existing FastAPI investigation endpoint, with bounded input validation and a fixed upstream origin.
+- Added an investigation workspace with question, source, entity and date-window controls.
+- Display source-linked evidence quotes, verification labels, coverage gaps and possible-truncation warnings; no unsupported narrative claims are generated.
+- See [Day 18 instructions](docs/day18.md). The investigation endpoint is still unauthenticated and not tenant-aware; Neo4j-backed queries require a configured graph.
 
 ## Day 17 capabilities
 
