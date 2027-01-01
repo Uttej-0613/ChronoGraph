@@ -52,8 +52,8 @@ export async function POST(request: NextRequest) {
   }
   const limit = body.limit ?? 25;
   const maxDepth = body.max_depth ?? 3;
-  if (!Number.isInteger(limit) || Number(limit) < 1 || Number(limit) > 100
-      || !Number.isInteger(maxDepth) || Number(maxDepth) < 1 || Number(maxDepth) > 5) {
+  if (typeof limit !== "number" || !Number.isInteger(limit) || limit < 1 || limit > 100
+      || typeof maxDepth !== "number" || !Number.isInteger(maxDepth) || maxDepth < 1 || maxDepth > 5) {
     return NextResponse.json({ error: "Limit must be 1–100 and max depth must be 1–5." }, { status: 400 });
   }
 
